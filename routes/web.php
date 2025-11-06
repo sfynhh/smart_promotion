@@ -43,6 +43,6 @@ Route::get('/History',  [HistoryController::class, 'index'])->name('History');
 Route::get('/ImportTemplate',  [DashboardController::class, 'importTemplate'])->name('ImportTemplate');
 Route::post('/RunApriori',  [DashboardController::class, 'runApriori'])->name('RunApriori');
 
-
+Route::post('/SaveResult',  [DashboardController::class, 'saveResult'])->middleware('auth')->name('SaveResult');
 
 // Route::get('/user', [UserController::class, 'index']);

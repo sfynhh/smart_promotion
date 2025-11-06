@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Auth\AuthenticationException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -26,5 +27,19 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+    }
+
+       /**
+     * Handle unauthenticated requests (e.g., via AJAX)
+     */
+    protected function unauthenticated($request, AuthenticationException $exception)
+    {
+        // Jika request dari AJAX / fetch API
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Unauthenticated'], 401);
+        }
+
+        // Jika request biasa (non-AJAX)
+        return redirect()->guest(url('Login'));
     }
 }

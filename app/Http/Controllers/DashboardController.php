@@ -72,16 +72,24 @@ class DashboardController extends Controller
             $insertData = [];
             $dataset = [];
             $i=1;
+               
+                $insertProcess = [
+                             'id_process' => $this->processDataSetModel->makeUniquId('PR'),
+                                'min_support_process' => $min_sup/100,
+                                'min_confidence_process' => $min_con/100,
+                            ];
                 foreach ($data as $row) {
                     // Pastikan kolom 'items' ada (kolom ke-2)
                      if (!empty($row[0]) && !empty($row[1])) {
 
                         if($this->isLogin){
                             if ($i==1){
-                                $this->dataSetModel->where('id_client_data_set', $this->auth->id_client_fk)->delete();
+                                // $this->dataSetModel->where('id_client_result', $this->auth->id_client_fk)->delete();
+                                $this->resultDataSetModel->where('id_client_result', $this->auth->id_client_fk)->where('status_result', 'unsave')->delete();
                             }
                             $insertData[] = [
                               'id_data_set' => $this->dataSetModel->makeUniquId('DS', $i),
+                              'id_group_set' => $insertProcess['id_process'],
                                'no_sales' => trim($row[0]),
                                'value_data_set' => trim($row[1]), // simpan langsung string produk
                                'id_client_data_set' => $this->auth->id_client_fk,
@@ -94,6 +102,8 @@ class DashboardController extends Controller
                     $i++;
                 }
                   if($this->isLogin){
+                        
+                        $this->processDataSetModel->create($insertProcess);
 
                         $insertRules = [
                             'id_set_rule' => $this->rulesModel->makeUniquId('RL'),
@@ -122,6 +132,23 @@ class DashboardController extends Controller
                 // Coba tampilkan hasil
                 // dd($insertData, $dataset);
 
+                if($this->isLogin){
+                    $insertResult = [];
+                    foreach ($rules as $rule) {
+                        $insertResult[] = [
+                            'id_result_data_set' => $this->resultDataSetModel->makeUniquId('RD'),
+                            'antecedent' => implode(',', $rule['antecedent']),
+                            'consequent' => implode(',', $rule['consequent']),
+                            'support' =>  round($rule['support'], 2),
+                            'confidence' => round($rule['confidence'], 2),
+                            'id_process_data_set_fk' => $insertProcess['id_process'],
+                            'id_client_result' => $this->auth->id_client_fk,
+                            'status_result' => 'unsave',
+                        ];
+                    }
+                    $this->resultDataSetModel->insert($insertResult);
+                }
+
                  $res = response()->json([
                             'status' => 'success',
                             'result' => $rules,
@@ -129,6 +156,19 @@ class DashboardController extends Controller
             
         }
 
+        return $res;
+    }
+
+    public function saveResult(){
+      
+            $this->resultDataSetModel->where('id_client_result', $this->auth->id_client_fk)->where('status_result', 'unsave')
+            ->update(['status_result' => 'saved']);
+
+            $res = response()->json([
+                'status' => 'success',
+                'message' => 'Hasil berhasil disimpan',
+            ]);
+      
         return $res;
     }
 

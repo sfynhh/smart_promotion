@@ -21,7 +21,7 @@ class RoutesController extends Controller
           
         }else if ($routes=='DataSet'){
             
-            $contenView='<div >Data SET under development</div>';
+            $contenView=view('main.dataset.index')->render() ;
             
         }else if ($routes=='History'){
            

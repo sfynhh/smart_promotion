@@ -22,4 +22,9 @@ class DataSetModel extends Model
         'updated_at'
     ];
 
+      public function process_data_set()
+        {
+            return $this->belongsTo(ProcessDataSetModel::class, 'id_group_set', 'id_process');
+        }
+
 }

@@ -20,6 +20,9 @@
     <link href="{{ asset('') }}lib/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
     <link href="{{ asset('') }}lib/ionicons/css/ionicons.min.css" rel="stylesheet">
     <link href="{{ asset('') }}lib/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <link href="{{ asset('') }}lib/datatables.net-dt/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="{{ asset('') }}lib/datatables.net-responsive-dt/css/responsive.dataTables.min.css" rel="stylesheet">
+    <link href="{{ asset('') }}lib/select2/css/select2.min.css" rel="stylesheet">
 
     <!-- DashForge CSS -->
     <link rel="stylesheet" href="{{ asset('') }}assets/css/dashforge.css">
@@ -74,6 +77,11 @@
     <script src="{{ asset('') }}lib/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('') }}lib/feather-icons/feather.min.js"></script>
     <script src="{{ asset('') }}lib/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/select2/js/select2.min.js"></script>
 
     <script src="{{ asset('') }}assets/js/dashforge.js"></script>
 

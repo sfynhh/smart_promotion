@@ -120,7 +120,7 @@
     </header><!-- navbar -->
 
     
-    <div class="content content-fixed content-auth-alt">
+    <div class="content content-fixed">
       <div class="container d-flex justify-content-center ht-100p" id="PageContent">
 
       </div>
