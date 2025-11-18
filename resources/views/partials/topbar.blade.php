@@ -37,6 +37,9 @@
 
     <link rel="stylesheet" href="{{ asset('') }}lib/filepond/css/filepond.css">
     <link rel="stylesheet" href="{{ asset('') }}lib/filepond/css/filepond-plugin-image-preview.css">
+    <link href="{{ asset('') }}lib/datatables.net-dt/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="{{ asset('') }}lib/datatables.net-responsive-dt/css/responsive.dataTables.min.css" rel="stylesheet">
+    <link href="{{ asset('') }}lib/select2/css/select2.min.css" rel="stylesheet">
 
     <!-- DashForge CSS -->
     <link rel="stylesheet" href="{{ asset('') }}assets/css/dashforge.css">
@@ -120,10 +123,9 @@
     </header><!-- navbar -->
 
     
-    <div class="content content-fixed">
-      <div class="container d-flex justify-content-center ht-100p" id="PageContent">
-
-      </div>
+    <div class="content content-fixed"  id="PageContent">
+      
+      
     </div>
 
     <footer class="footer">
@@ -248,6 +250,11 @@
     <script src="{{ asset('') }}lib/filepond/js/filepond-plugin-image-preview.js" ></script>
     <script src="{{ asset('') }}lib/filepond/js/filepond-plugin-file-validate-size.js" ></script>
     <script src="{{ asset('') }}lib/inputmask/jquery.inputmask.min.js" ></script>
+     <script src="{{ asset('') }}lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="{{ asset('') }}lib/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+    <script src="{{ asset('') }}lib/select2/js/select2.min.js"></script>
 
 
     <!-- <script src="{{ asset('') }}lib/jquery.flot/jquery.flot.js"></script>

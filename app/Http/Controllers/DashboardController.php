@@ -75,8 +75,9 @@ class DashboardController extends Controller
                
                 $insertProcess = [
                              'id_process' => $this->processDataSetModel->makeUniquId('PR'),
-                                'min_support_process' => $min_sup/100,
-                                'min_confidence_process' => $min_con/100,
+                             'min_support_process' => $min_sup/100,
+                             'min_confidence_process' => $min_con/100,
+                             'id_client_process' => $this->isLogin ? $this->auth->id_client_fk : 'null' ,
                             ];
                 foreach ($data as $row) {
                     // Pastikan kolom 'items' ada (kolom ke-2)
@@ -85,7 +86,7 @@ class DashboardController extends Controller
                         if($this->isLogin){
                             if ($i==1){
                                 // $this->dataSetModel->where('id_client_result', $this->auth->id_client_fk)->delete();
-                                $this->resultDataSetModel->where('id_client_result', $this->auth->id_client_fk)->where('status_result', 'unsave')->delete();
+                                $this->processDataSetModel->where('id_client_process', $this->auth->id_client_fk)->where('status_process', 'unsave')->delete();
                             }
                             $insertData[] = [
                               'id_data_set' => $this->dataSetModel->makeUniquId('DS', $i),
@@ -134,17 +135,17 @@ class DashboardController extends Controller
 
                 if($this->isLogin){
                     $insertResult = [];
+                    $ir=1;
                     foreach ($rules as $rule) {
                         $insertResult[] = [
-                            'id_result_data_set' => $this->resultDataSetModel->makeUniquId('RD'),
+                            'id_result_data_set' => $this->resultDataSetModel->makeUniquId('RD', $ir),
                             'antecedent' => implode(',', $rule['antecedent']),
                             'consequent' => implode(',', $rule['consequent']),
                             'support' =>  round($rule['support'], 2),
                             'confidence' => round($rule['confidence'], 2),
                             'id_process_data_set_fk' => $insertProcess['id_process'],
-                            'id_client_result' => $this->auth->id_client_fk,
-                            'status_result' => 'unsave',
                         ];
+                        $ir++;
                     }
                     $this->resultDataSetModel->insert($insertResult);
                 }
@@ -161,8 +162,8 @@ class DashboardController extends Controller
 
     public function saveResult(){
       
-            $this->resultDataSetModel->where('id_client_result', $this->auth->id_client_fk)->where('status_result', 'unsave')
-            ->update(['status_result' => 'saved']);
+            $this->processDataSetModel->where('id_client_process', $this->auth->id_client_fk)->where('status_process', 'unsave')
+            ->update(['status_process' => 'saved']);
 
             $res = response()->json([
                 'status' => 'success',

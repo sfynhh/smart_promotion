@@ -26,6 +26,8 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 
 
+
+
 class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;
@@ -45,7 +47,7 @@ class Controller extends BaseController
     protected $processDataSetModel;
     protected $resultDataSetModel;
 
-    public function __construct(Request $request, ValidationFactory $validator, Str $str)
+    public function __construct(Request $request, ValidationFactory $validator, Str $str,)
     {
         $this->request = $request;
         $this->validator =  $validator;

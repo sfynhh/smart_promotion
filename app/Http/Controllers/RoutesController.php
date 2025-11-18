@@ -25,7 +25,7 @@ class RoutesController extends Controller
             
         }else if ($routes=='History'){
            
-             $contenView='<div >History under development</div>';
+             $contenView=view('main.history.index')->render() ;
         }else{
             $contenView='<div >Page not found 404</div>';
         }

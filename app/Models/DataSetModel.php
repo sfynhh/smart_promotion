@@ -5,13 +5,17 @@ namespace App\Models;
 use Illuminate\Support\Facades\DB; 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\WhereLikeTrait;
 
 class DataSetModel extends Model
 {
     use HasFactory;
+    use WhereLikeTrait;
 
     protected $table = 'master_data_set';
     protected $primaryKey = 'id_data_set';
+    protected $keyType = 'string';
+//  public $timestamps = true;
 
     protected $fillable = [
         'id_data_set',

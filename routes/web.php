@@ -42,7 +42,16 @@ Route::get('/History',  [HistoryController::class, 'index'])->name('History');
 
 Route::get('/ImportTemplate',  [DashboardController::class, 'importTemplate'])->name('ImportTemplate');
 Route::post('/RunApriori',  [DashboardController::class, 'runApriori'])->name('RunApriori');
+Route::post('/History',  [HistoryController::class, 'index'])->name('History');
 
-Route::post('/SaveResult',  [DashboardController::class, 'saveResult'])->middleware('auth')->name('SaveResult');
+Route::middleware(['auth'])->group(function () {
+    
+    Route::post('/SaveResult',  [DashboardController::class, 'saveResult'])->name('SaveResult');
+    Route::post('/getDataSetList',  [DataSetController::class, 'getDataSetList'])->name('getDataSetList');
+    Route::post('/getHistoryList',  [HistoryController::class, 'getHistoryList'])->name('getHistoryList');
+    Route::post('/getHistoryResult',  [HistoryController::class, 'getHistoryResult'])->name('getHistoryResult');
+   
+});
+
 
 // Route::get('/user', [UserController::class, 'index']);

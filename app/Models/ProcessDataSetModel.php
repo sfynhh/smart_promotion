@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\WhereLikeTrait;
 
 class ProcessDataSetModel extends Model
 {
     use HasFactory;
+    use WhereLikeTrait;
 
     protected $table = 'process_data_set';
     protected $primaryKey = 'id_process';
@@ -17,6 +19,8 @@ class ProcessDataSetModel extends Model
         'id_process',
         'min_support_process',
         'min_confidence_process',
+        'status_process',
+        'id_client_process',
         'created_at',
         'updated_at'
     ];

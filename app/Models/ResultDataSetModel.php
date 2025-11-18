@@ -19,8 +19,6 @@ class ResultDataSetModel extends Model
         'support',
         'confidence',
         'id_process_data_set_fk',
-        'id_client_result',
-        'status_result',
         'created_at',
         'updated_at'
     ];
